@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Superfícies */
+  --color-surface-950: #05060c;
+  --color-surface-900: #0a0d18;
+  --color-surface-850: #0e1223;
+  --color-surface-800: #131831;
+  --color-surface-700: #1c2442;
+
+  /* Texto */
+  --color-ink-100: #eef1fb;
+  --color-ink-200: #c9d0e6;
+  --color-ink-300: #9aa4c4;
+  --color-ink-400: #6e7a9e;
+
+  /* Destaque (indigo) */
+  --color-accent-300: #a5b4fc;
+  --color-accent-400: #818cf8;
+  --color-accent-500: #6366f1;
+  --color-accent-600: #4f46e5;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    background: var(--color-surface-950);
+    color: var(--color-ink-100);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-400);
+    outline-offset: 2px;
+  }
+}
+
+/* Mapa (OpenStreetMap) invertido para combinar com o tema escuro */
+.leaflet-dark .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.8) contrast(0.95) saturate(0.5);
+}
+
+.leaflet-dark .leaflet-container {
+  background: var(--color-surface-900);
+  font-family: inherit;
+}
+
+.leaflet-dark .leaflet-control-zoom a,
+.leaflet-dark .leaflet-control-attribution {
+  background: var(--color-surface-850);
+  color: var(--color-ink-300);
+  border-color: var(--color-surface-700);
+}
+
+.leaflet-dark .leaflet-control-zoom a:hover {
+  background: var(--color-surface-800);
+}
+
+.leaflet-dark .leaflet-tooltip {
+  background: var(--color-surface-800);
+  color: var(--color-ink-100);
+  border: 1px solid var(--color-surface-700);
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.4);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.leaflet-dark .leaflet-tooltip::before {
+  display: none;
+}
